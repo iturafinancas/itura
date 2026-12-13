@@ -275,6 +275,25 @@ table.sim td.r,table.sim th.r{text-align:right}
 .credit{padding:18px 18px 8px;font-size:12px;color:var(--muted);letter-spacing:.3px;border-top:1px solid var(--line);margin-top:8px}
 .credit b{color:var(--navy)}
 
+/* Login */
+.lock{justify-content:space-between;padding:calc(40px + var(--safe-t)) 20px calc(20px + var(--safe-b));transition:opacity .25s}
+.lock.ok{opacity:0}
+.lock-brand{display:flex;flex-direction:column;align-items:center}
+.lock-brand b{font-size:24px;letter-spacing:5px;font-weight:500;text-transform:uppercase;margin-top:4px}
+.lock-brand small{opacity:.7;font-size:12px;letter-spacing:1px}
+.lock-logo{width:64px;height:64px;border-radius:16px;margin-bottom:6px}
+.lock-user{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:17px}
+.lock-msg{margin:0;opacity:.85;font-size:14px}
+.pin-dots{margin:4px 0 8px}
+.pin-dots.shake{animation:shk .35s}
+@keyframes shk{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.keypad{grid-template-columns:repeat(3,70px);gap:12px 22px}
+.keypad button{width:70px;height:70px;font-size:26px;font-weight:300;border:1px solid rgba(255,255,255,.15)}
+.keypad button:active{background:rgba(212,162,58,.35)}
+.lock-credit{font-size:12px;opacity:.6;letter-spacing:.3px}
+
+.bio-btn{background:rgba(212,162,58,.18);color:#fff;border:1px solid rgba(212,162,58,.6);border-radius:24px;padding:11px 22px;font-weight:600;font-size:15px}
+
 </style>
 <script>
 /*!
@@ -340,7 +359,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <button data-view="home" class="active"><span class="ni">⌂</span><span>Início</span></button>
     <button data-view="extrato"><span class="ni">☰</span><span>Extrato</span></button>
     <button class="mic" id="btnMic" aria-label="Falar"><span>🎙️</span></button>
-    <button data-view="dividas"><span class="ni">◎</span><span>Dívidas</span></button>
+    <button data-view="painel"><span class="ni">📊</span><span>Painel</span></button>
     <button data-view="ia"><span class="ni">✦</span><span>Assistente</span></button>
   </nav>
 </div>
@@ -353,6 +372,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     <div class="sync-line" id="syncLine">Backup: não configurado</div>
   </div>
   <button data-view="home">⌂ Início</button>
+  <button data-view="painel">📊 Painel financeiro</button>
   <button data-view="extrato">☰ Extrato</button>
   <button data-view="importar">⇪ Importar arquivo / foto</button>
   <button data-view="cartoes">▭ Cartões</button>
@@ -389,10 +409,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 </div>
 
 <div class="lock" id="lock" hidden>
-  <img src="data:image/webp;base64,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" alt="" class="lock-logo">
-  <p>Digite seu PIN</p>
-  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+  <div class="lock-brand"><img src="data:image/webp;base64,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" alt="" class="lock-logo"><b>Iturá</b><small>Finanças com direção</small></div>
+  <div class="lock-user" id="lockUser"></div>
+  <p class="lock-msg" id="lockMsg">Digite sua senha</p>
+  <div class="pin-dots" id="pinDots"></div>
   <div class="keypad" id="keypad"></div>
+  <button class="bio-btn" id="bioBtn" hidden></button>
+  <div class="lock-credit">Created by <b>Marlon Costa</b></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -497,8 +520,11 @@ function similar(a, b) { // similaridade simples por tokens
 <script>
 /* Iturá · armazenamento local (funciona offline) */
 const STORE_KEY = 'itura.financas.v1';
+const DEFAULT_PASS_HASH = 'd5a9ecab6609455dbc5dba3034d9942fd2999eed276ba720bc2385f6ca982000'; // senha inicial (troque em Configurações)
 let DB = null;
 
+const DEFAULT_PEOPLE = ['Marlon', 'Gaby', 'Gisele', 'Lucca', 'Benícia', 'Maeli', 'Rosangela', 'Oseas', 'Felipe'];
+const PEOPLE_COLORS = ['#1F9E8C', '#D4A23A', '#5b8fd6', '#D64545', '#9b6bd6', '#e08a3c', '#12313D', '#3fb8c8', '#1E9E5A', '#c0577f'];
 const DEFAULT_CATEGORIES = [
   ['Habitação','🏠','expense'],['Contas da casa','💡','expense'],['Mercado','🛒','expense'],['Alimentação','🍽️','expense'],
   ['Transporte','🚗','expense'],['Combustível','⛽','expense'],['Saúde','💊','expense'],['Educação','📚','expense'],
@@ -519,7 +545,7 @@ function defaultDB() {
     version: 1,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    settings: { wallet: 'PF', backendUrl: '', token: '', autoSync: true, pinHash: '', saveAttachments: true, lastSync: '' },
+    settings: { peopleSeeded: true, wallet: 'PF', backendUrl: '', token: '', autoSync: true, pinHash: DEFAULT_PASS_HASH, passLen: 6, loginEnabled: true, saveAttachments: true, lastSync: '' },
     wallets: [{ id: 'PF', name: 'Pessoal' }, { id: 'PJ', name: 'IMUNO5®' }],
     accounts: [
       { id: 'acc-pf', wallet: 'PF', name: 'Conta principal', type: 'corrente', initial: 0 },
@@ -529,6 +555,7 @@ function defaultDB() {
     cards: [{ id: 'card-pf', wallet: 'PF', name: 'Cartão principal', limit: 10000, closeDay: 3, dueDay: 10 }],
     categories: DEFAULT_CATEGORIES.map(([name, icon, type]) => ({ id: 'c-' + norm(name).replace(/ /g, '-'), name, icon, type, nature: defaultNature(name) })),
     tx: [], debts: [], goals: [], budgets: [], rules: [], payslips: [],
+    people: DEFAULT_PEOPLE.map((n, i) => ({ id: i ? 'p-' + norm(n) : 'p-me', name: n, color: PEOPLE_COLORS[i % PEOPLE_COLORS.length] })),
     profile: { name: 'Marlon Costa', photo: '', priorities: ['Quitar dívidas caras', 'Reserva de emergência (6 meses)', 'Investir para o futuro'], notes: '' },
     chat: []
   };
@@ -543,6 +570,9 @@ function loadDB() {
   const d = defaultDB(); // migração: garante campos novos
   for (const k of Object.keys(d)) if (DB[k] === undefined) DB[k] = d[k];
   for (const k of Object.keys(d.settings)) if (DB.settings[k] === undefined) DB.settings[k] = d.settings[k];
+  if (DB.settings.loginEnabled === undefined) { DB.settings.loginEnabled = true; if (!DB.settings.pinHash) { DB.settings.pinHash = DEFAULT_PASS_HASH; DB.settings.passLen = 6; } }
+  if (!DB.people) DB.people = [];
+  if (!DB.settings.peopleSeeded) { DEFAULT_PEOPLE.forEach((n, i) => { if (!DB.people.some(p => norm(p.name) === norm(n))) DB.people.push({ id: i ? 'p-' + norm(n) : 'p-me', name: n, color: PEOPLE_COLORS[DB.people.length % PEOPLE_COLORS.length] }); }); DB.settings.peopleSeeded = true; }
   if (DB.profile.name === undefined) DB.profile.name = 'Marlon Costa';
   if (DB.profile.photo === undefined) DB.profile.photo = '';
   migrateCategories();
@@ -569,7 +599,7 @@ function saveDB(opts = {}) {
 }
 
 function replaceDB(data) {
-  const keep = { backendUrl: DB.settings.backendUrl, token: DB.settings.token, pinHash: DB.settings.pinHash };
+  const keep = { backendUrl: DB.settings.backendUrl, token: DB.settings.token, pinHash: DB.settings.pinHash, passLen: DB.settings.passLen, loginEnabled: DB.settings.loginEnabled, bioCredId: DB.settings.bioCredId, bioAsked: DB.settings.bioAsked };
   DB = data; loadDBMerge(); Object.assign(DB.settings, keep);
   try { localStorage.setItem(STORE_KEY, JSON.stringify(DB)); } catch (e) {}
 }
@@ -595,12 +625,19 @@ const catIcon = name => (catByName(name) || {}).icon || '📦';
 const cardById = id => DB.cards.find(c => c.id === id);
 const accById = id => DB.accounts.find(a => a.id === id);
 
+const personById = id => DB.people.find(p => p.id === id);
+const personName = id => (personById(id) || {}).name || '';
+const personColor = id => (personById(id) || {}).color || '#7a8ca3';
+const defaultPerson = () => DB.settings.lastPerson && personById(DB.settings.lastPerson) ? DB.settings.lastPerson : (DB.people[0] || {}).id || '';
+function personFromText(text) { const n = ' ' + norm(text) + ' '; const p = DB.people.find(x => x.name && n.includes(' ' + norm(x.name) + ' ')); return p ? p.id : ''; }
+
 function addTx(t) {
   const now = new Date().toISOString();
   const tx = Object.assign({ id: uid(), wallet: W(), type: 'expense', amount: 0, date: todayISO(), desc: '', category: 'Outros',
     accountId: (accounts()[0] || {}).id || '', cardId: '', status: 'paid', source: 'manual', createdAt: now, updatedAt: now }, t);
   tx.amount = Math.abs(round2(tx.amount));
   if (!tx.sub && typeof detectSub === 'function') tx.sub = detectSub(tx.desc);
+  if (!tx.person) tx.person = defaultPerson();
   if (tx.cardId) tx.accountId = '';
   DB.tx.push(tx); return tx;
 }
@@ -802,6 +839,7 @@ function buildContext(ym) {
     dividas: ds.list.map(d => ({ nome: d.name, credor: d.creditor, saldo: +d.balance, juros_mes_pct: +d.rate, parcela: +d.payment, parcelas_restantes: +d.remaining || null })),
     objetivos: goals().map(g => ({ nome: g.name, meta: +g.target, guardado: +g.saved, prazo: g.deadline, prioridade: g.priority })),
     fixas_variaveis: (() => { const f = fixedVariable(ym); return { despesas_fixas: round2(f.fixed), despesas_variaveis: round2(f.variable), receita_fixa: round2(f.incFixed), receita_variavel: round2(f.incVar), fixas_pct_renda: f.income ? Math.round(f.fixed / f.income * 100) : null, contas_fixas: f.fixedItems.map(t => t.desc + ' ' + t.amount) }; })(),
+    por_pessoa: DB.people.map(p => ({ pessoa: p.name, receitas_mes: round2(sum(txs().filter(t => t.person === p.id && t.type === 'income' && t.date.startsWith(ym)), t => t.amount)), despesas_mes: round2(sum(txs().filter(t => t.person === p.id && t.type === 'expense' && t.date.startsWith(ym)), t => t.amount)) })),
     contracheques_12m: payslips().slice().sort((a, b) => b.comp.localeCompare(a.comp)).slice(0, 16).map(p => ({ competencia: p.comp, tipo: p.type, empresa: p.employer, bruto: p.gross, liquido: p.net, inss: p.inss, irrf: p.irrf, outros_descontos: round2(p.deductionsTotal - p.inss - p.irrf), proventos: (p.earnings || []).map(e => e.desc + ': ' + e.value).join('; '), descontos: (p.deductions || []).map(e => e.desc + ': ' + e.value).join('; ') })),
     prioridades_do_usuario: DB.profile.priorities, contexto_do_usuario: DB.profile.notes,
     saude_financeira: { nota: h.score, taxa_poupanca_pct: Math.round(h.rate * 100), comprometimento_dividas_pct: Math.round(h.dti * 100), meses_reserva: +h.months.toFixed(1), contas_vencidas: h.overdue }
@@ -842,6 +880,20 @@ function fixedVariable(ym) {
   const incFixed = sum(inc.filter(t => natureOf(t) === 'fixa'), t => t.amount), incVar = sum(inc, t => t.amount) - incFixed;
   const fixed = sum(fixedItems, t => t.amount), variable = sum(varItems, t => t.amount), saved = sum(l.filter(t => t.type === 'expense' && t.category === SAVE_CAT), t => t.amount);
   return { income: incFixed + incVar, incFixed, incVar, fixed, variable, saved, fixedItems, varItems, fixedByCat: byCat(fixedItems), varByCat: byCat(varItems) };
+}
+
+/* ---------- Curva de dívidas (saldo total mês a mês) ---------- */
+function debtCurve(list, extra = 0, method = 'avalanche', months = 60) {
+  const ds = list.filter(d => +d.balance > 0).map(d => ({ bal: +d.balance, rate: (+d.rate || 0) / 100, pay: +d.payment || 0 }));
+  const out = [round2(sum(ds, d => d.bal))];
+  for (let m = 1; m <= months; m++) {
+    let pool = +extra || 0;
+    for (const d of ds) { if (d.bal <= 0.01) { pool += d.pay; continue; } d.bal += d.bal * d.rate; const p = Math.min(d.pay, d.bal); d.bal -= p; pool += d.pay - p; }
+    ds.filter(d => d.bal > 0.01).sort(method === 'avalanche' ? (a, b) => b.rate - a.rate : (a, b) => a.bal - b.bal).forEach(d => { const p = Math.min(pool, d.bal); d.bal -= p; pool -= p; });
+    out.push(round2(sum(ds, d => Math.max(0, d.bal))));
+    if (out[out.length - 1] <= 0.01) break;
+  }
+  return out;
 }
 
 </script>
@@ -968,14 +1020,15 @@ function parseVoiceLocal(text) {
   const pending = /\b(vou pagar|a pagar|vence|vencimento|pendente|tenho que pagar|preciso pagar|boleto)\b/.test(n) || date > todayISO();
   const parcelas = (text.match(/(?:em\s+)?(\d{1,2})\s*(?:x|vezes|parcelas)\b/i) || [])[1];
   const desc = cleanDesc(text, type);
-  return [{ kind: 'tx', type, amount: isNaN(amount) ? 0 : amount, date, desc: desc.slice(0, 60), category: categorize(text, type), sub: detectSub(text), cardId, accountId, status: pending && !cardId ? 'pending' : 'paid', installments: parcelas ? +parcelas : 1 }];
+  return [{ kind: 'tx', type, amount: isNaN(amount) ? 0 : amount, date, desc: desc.slice(0, 60), category: categorize(text, type), sub: detectSub(text), person: personFromText(text), cardId, accountId, status: pending && !cardId ? 'pending' : 'paid', installments: parcelas ? +parcelas : 1 }];
 }
 
 function cleanDesc(text, type) {
   let d = ' ' + text.toLowerCase() + ' ';
   d = d.replace(/r\$\s*[\d.,]+/g, ' ').replace(/\d+(?:[.,]\d+)*\s*(?:mil|reais|real|centavos|x|vezes|parcelas|%)?/g, ' ');
   d = d.replace(new RegExp('\\b(' + Object.keys(NUM_WORDS).join('|') + '|mil|reais|real|centavos)\\b', 'g'), ' ');
-  d = d.replace(/\b(eu|gastei|paguei|comprei|recebi|ganhei|entrou|caiu|vou pagar|preciso pagar|tenho que pagar|pagar|hoje|ontem|anteontem|amanha|amanhã|dia|na|no|nesta|neste|ultima|última|passada|passado|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo|cartao|cartão|de credito|de crédito|credito|crédito|debito|débito|pix|dinheiro|em especie|parcelado|com|um|uma|uns|umas)\b/g, ' ');
+  (DB.people || []).forEach(p => { if (p.name) d = d.replace(new RegExp('\\b' + p.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g'), ' '); });
+  d = d.replace(/\b(eu|gastei|gastou|gasta|paguei|pagou|comprei|comprou|recebi|recebeu|ganhei|ganhou|entrou|caiu|salario de|salário de|vou pagar|preciso pagar|tenho que pagar|pagar|hoje|ontem|anteontem|amanha|amanhã|dia|na|no|nesta|neste|ultima|última|passada|passado|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo|cartao|cartão|de credito|de crédito|credito|crédito|debito|débito|pix|dinheiro|em especie|parcelado|com|um|uma|uns|umas)\b/g, ' ');
   d = d.replace(/\s+/g, ' ').trim();
   for (let i = 0; i < 3; i++) d = d.replace(/^(o|a|os|as|de|da|do|das|dos|em|e|pro|pra|para|no|na)\s+/, '').replace(/\s+(o|a|os|as|de|da|do|das|dos|em|e|no|na|pro|pra|para)$/, '');
   d = d.trim();
@@ -1122,7 +1175,7 @@ const scheduleSync = debounce(() => { if (hasBackend() && DB.settings.autoSync &
 async function syncPush(silent) {
   if (syncing) return; syncing = true; setSyncLine('Sincronizando…');
   try {
-    const data = JSON.parse(JSON.stringify(DB)); data.settings.token = ''; data.settings.pinHash = ''; data.settings.backendUrl = '';
+    const data = JSON.parse(JSON.stringify(DB)); data.settings.token = ''; data.settings.pinHash = ''; data.settings.bioCredId = ''; data.settings.bioAsked = false; data.settings.backendUrl = '';
     data.chat = (data.chat || []).slice(-30);
     await api('push', { data });
     DB.settings.lastSync = new Date().toISOString(); saveDB({ noSync: true });
@@ -1143,6 +1196,7 @@ function aiContextLite() {
   return {
     hoje: todayISO(), carteira: walletName(),
     categorias_despesa: cats('expense').map(c => c.name), categorias_receita: cats('income').map(c => c.name),
+    pessoas: DB.people.map(p => ({ id: p.id, nome: p.name })),
     contas: accounts().map(a => ({ id: a.id, nome: a.name })), cartoes: cards().map(c => ({ id: c.id, nome: c.name })),
     regras_aprendidas: DB.rules.slice(-80)
   };
@@ -1158,14 +1212,16 @@ async function uploadAttachment(file) { const r = await api('saveFile', { name: 
 /* Iturá · telas */
 const STATE = { view: 'home', ym: todayISO().slice(0, 7), homeChart: 'saldo', homeTab: 'expense', exFilter: 'all', exQuery: '', debtExtra: 500, debtMethod: 'avalanche', importQueue: [], importHint: 'auto', importTarget: '' };
 let chartRef = null;
+const CHARTS = [];
 
 const VIEWS = {
   home: renderHome, extrato: renderExtrato, dividas: renderDividas, ia: renderIA, importar: renderImportar,
-  cartoes: renderCartoes, objetivos: renderObjetivos, orcamentos: renderOrcamentos, contas: renderContas, config: renderConfig, renda: el => renderRenda(el), fixas: el => renderFixas(el), tipos: el => renderTipos(el)
+  cartoes: renderCartoes, objetivos: renderObjetivos, orcamentos: renderOrcamentos, contas: renderContas, config: renderConfig, renda: el => renderRenda(el), fixas: el => renderFixas(el), tipos: el => renderTipos(el), painel: el => renderPainel(el)
 };
 
 function render() {
   if (chartRef) { chartRef.destroy(); chartRef = null; }
+  while (CHARTS.length) CHARTS.pop().destroy();
   $('#monthLabel').innerHTML = monthLabel(STATE.ym) + (STATE.ym === todayISO().slice(0, 7) ? '' : '<small>toque para voltar a hoje</small>');
   $('#walletChip').textContent = walletName();
   $$('.bottomnav [data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === STATE.view));
@@ -1179,6 +1235,7 @@ function txItem(t, opts = {}) {
   if (t.cardId) sub.push('💳 ' + esc((cardById(t.cardId) || {}).name || 'Cartão'));
   else if (t.accountId && accounts().length > 1) sub.push(esc((accById(t.accountId) || {}).name || ''));
   if (t.installment) sub.push(t.installment);
+  if (t.person && DB.people.length > 1) sub.unshift(`<span style="color:${personColor(t.person)};font-weight:700">● ${esc(personName(t.person))}</span>`);
   let badge = '';
   if (!t.cardId && t.status === 'pending') badge = t.date < today ? '<span class="badge red">vencida</span>' : t.date === today ? '<span class="badge amber">vence hoje</span>' : '<span class="badge gray">pendente</span>';
   const statusBtn = !t.cardId && !t.synthetic ? `<button class="status-btn ${t.status === 'paid' ? 'ok' : ''}" data-toggle="${t.id}" aria-label="Marcar como pago">${t.status === 'paid' ? '✓' : ''}</button>` : '';
@@ -1214,6 +1271,7 @@ function renderHome(el) {
     </div>
     <div class="legend" id="chartLegend"></div>
     <div class="chart-box"><canvas id="chart"></canvas></div>
+    <div class="center mt"><button class="link" data-go="painel">📊 Ver painel completo ›</button></div>
   </div>
   <div class="card">
     <div class="tabs"><button class="exp ${STATE.homeTab === 'expense' ? 'on' : ''}" data-ht="expense">Despesas</button><button class="inc ${STATE.homeTab === 'income' ? 'on' : ''}" data-ht="income">Receitas</button></div>
@@ -1294,19 +1352,22 @@ function renderExtrato(el) {
   if (STATE.exFilter === 'expense' || STATE.exFilter === 'income') l = l.filter(t => t.type === STATE.exFilter);
   if (STATE.exFilter === 'pending') l = l.filter(t => !t.cardId && t.status === 'pending');
   if (STATE.exFilter === 'card') l = l.filter(t => t.cardId);
-  if (q) l = l.filter(t => norm(t.desc + ' ' + t.category).includes(q) || String(t.amount).includes(q));
+  if (STATE.exPerson) l = l.filter(t => t.person === STATE.exPerson);
+  if (q) l = l.filter(t => norm(t.desc + ' ' + t.category + ' ' + personName(t.person)).includes(q) || String(t.amount).includes(q));
   l.sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || '').localeCompare(a.createdAt || ''));
   const g = groupBy(l, t => t.date);
   const tin = sum(l.filter(t => t.type === 'income'), t => t.amount), tout = sum(l.filter(t => t.type === 'expense'), t => t.amount);
   el.innerHTML = `<div class="card">
     <input class="search" id="exQ" placeholder="🔎 Buscar descrição, categoria ou valor" value="${esc(STATE.exQuery)}">
     <div class="chips">${[['all', 'Todos'], ['expense', 'Despesas'], ['income', 'Receitas'], ['pending', 'Pendentes'], ['card', 'Cartão']].map(([k, n]) => `<button class="chip ${STATE.exFilter === k ? 'on' : ''}" data-f="${k}">${n}</button>`).join('')}</div>
+    ${DB.people.length > 1 ? `<div class="chips"><button class="chip ${!STATE.exPerson ? 'on' : ''}" data-pf="">Todas as pessoas</button>${DB.people.map(p => `<button class="chip ${STATE.exPerson === p.id ? 'on' : ''}" data-pf="${p.id}"><i class="dot" style="background:${p.color}"></i>${esc(p.name)}</button>`).join('')}</div>` : ''}
     <div class="kpis"><div class="kpi"><small>Entradas</small><b class="pos">${fmt(tin)}</b></div><div class="kpi"><small>Saídas</small><b class="neg">${fmt(tout)}</b></div><div class="kpi"><small>Lançamentos</small><b>${l.length}</b></div></div>
     ${l.length ? Object.entries(g).map(([d, items]) => `<div class="day-head"><span>${fmtDateLong(d)}</span><span>${fmt(sum(items, signed))}</span></div><ul class="list">${items.map(t => txItem(t)).join('')}</ul>`).join('')
       : `<div class="empty"><span class="e">🧾</span>Nenhum lançamento encontrado.</div>`}
   </div>`;
   const qi = $('#exQ', el); qi.oninput = debounce(() => { STATE.exQuery = qi.value; render(); setTimeout(() => { const n = $('#exQ'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }); }, 350);
   $$('[data-f]', el).forEach(b => b.onclick = () => { STATE.exFilter = b.dataset.f; render(); });
+  $$('[data-pf]', el).forEach(b => b.onclick = () => { STATE.exPerson = b.dataset.pf; render(); });
 }
 
 /* ================= DÍVIDAS ================= */
@@ -1514,10 +1575,13 @@ function renderConfig(el) {
     <div class="toggle"><span>Guardar fotos e PDFs no Google Drive</span><label class="switch"><input type="checkbox" id="cfAtt" ${st.saveAttachments ? 'checked' : ''}><i></i></label></div>
     <div class="row gap mt"><button class="btn ghost sm" id="cfPush" ${hasBackend() ? '' : 'disabled'}>⇧ Enviar backup agora</button><button class="btn ghost sm" id="cfPull" ${hasBackend() ? '' : 'disabled'}>⇩ Restaurar da planilha</button></div>
   </div>
+  <div class="card"><h4>Pessoas <a id="cfPAdd">+ Adicionar</a></h4><p class="small muted">Quem faz gastos ou tem renda na casa. Aparece no campo “Quem” de cada lançamento.</p>${DB.people.map(p => `<div class="row between item" style="padding:8px 2px"><span><i class="dot" style="background:${p.color}"></i><b>${esc(p.name)}</b> <span class="small muted">${DB.tx.filter(t => t.person === p.id).length} lançamento(s)</span></span><span><button class="link" data-pren="${p.id}">Renomear</button>${DB.people.length > 1 ? ` · <button class="link" style="color:var(--red)" data-pdel="${p.id}">Excluir</button>` : ''}</span></div>`).join('')}</div>
   <div class="card"><h4>Categorias</h4><p class="small muted">Crie, renomeie e classifique as categorias (tipo, ícone, fixa ou variável).</p><button class="btn ghost sm" id="cfCats">🏷 Gerenciar categorias</button></div>
   <div class="card"><h4>Segurança</h4>
-    <div class="toggle"><span>Bloquear app com PIN</span><label class="switch"><input type="checkbox" id="cfPin" ${st.pinHash ? 'checked' : ''}><i></i></label></div>
-    <p class="small muted">O PIN protege o acesso rápido ao app neste aparelho.</p>
+    <div class="toggle"><span>Exigir senha ao abrir o app</span><label class="switch"><input type="checkbox" id="cfPin" ${st.loginEnabled && st.pinHash ? 'checked' : ''}><i></i></label></div>
+    <div class="row gap wrap"><button class="btn ghost sm" id="cfPw">🔑 Alterar senha</button><button class="btn ghost sm" id="cfRelock">🔒 Bloquear agora</button></div>
+    <div class="toggle mt"><span>Entrar com ${bioName()}</span><label class="switch"><input type="checkbox" id="cfBio" ${st.bioCredId ? 'checked' : ''}><i></i></label></div>
+    <p class="small muted">A senha é pedida sempre que o app abre e quando ele volta depois de 2 minutos em segundo plano. Com a biometria ativa, você entra com o rosto ou a digital, e a senha continua valendo como alternativa. A biometria é configurada em cada aparelho.</p>
   </div>
   <div class="card"><h4>Arquivo local</h4>
     <div class="row gap wrap"><button class="btn ghost sm" id="cfExp">Exportar JSON</button><button class="btn ghost sm" id="cfImp">Importar JSON</button><button class="btn ghost sm" id="cfCsv">Exportar lançamentos (CSV)</button></div>
@@ -1536,14 +1600,26 @@ function renderConfig(el) {
     refreshSyncLine();
   };
   $('#cfProfile', el).onclick = profileForm;
+  $('#cfPAdd', el).onclick = () => { if (addPersonPrompt()) render(); };
+  $$('[data-pren]', el).forEach(b => b.onclick = () => { const p = personById(b.dataset.pren), n = (prompt('Nome:', p.name) || '').trim(); if (n) { p.name = n; saveDB(); render(); } });
+  $$('[data-pdel]', el).forEach(b => b.onclick = () => { const p = personById(b.dataset.pdel), to = DB.people.find(x => x !== p);
+    if (!confirm(`Excluir ${p.name}? Os lançamentos dela passam para ${to.name}.`)) return;
+    DB.tx.forEach(t => { if (t.person === p.id) t.person = to.id; }); DB.payslips.forEach(x => { if (x.person === p.id) x.person = to.id; }); DB.people = DB.people.filter(x => x !== p); saveDB(); render(); });
   $('#cfCats', el).onclick = () => categoryManager();
   $('#cfAuto', el).onchange = e => { st.autoSync = e.target.checked; saveDB({ noSync: true }); };
   $('#cfAtt', el).onchange = e => { st.saveAttachments = e.target.checked; saveDB({ noSync: true }); };
   $('#cfPush', el).onclick = () => syncPush(false);
   $('#cfPull', el).onclick = async () => { if (!confirm('Substituir os dados deste aparelho pelos da planilha?')) return; loading(true, 'Restaurando…'); try { await syncPull(true); toast('Dados restaurados ✔'); render(); } catch (e) { toast(e.message, 4000); } loading(false); };
   $('#cfPin', el).onchange = async e => {
-    if (e.target.checked) { const p = prompt('Crie um PIN de 4 dígitos:'); if (!/^\d{4}$/.test(p || '')) { e.target.checked = false; return toast('PIN deve ter 4 dígitos'); } st.pinHash = await sha256('itura:' + p); toast('PIN ativado'); }
-    else st.pinHash = ''; saveDB({ noSync: true });
+    if (!e.target.checked) { const p = prompt('Para desativar, digite a senha atual:'); if (!p || await sha256('itura:' + p.trim()) !== st.pinHash) { e.target.checked = true; return toast('Senha incorreta'); } st.loginEnabled = false; }
+    else { if (!st.pinHash) { e.target.checked = false; return changePasswordForm(); } st.loginEnabled = true; }
+    saveDB({ noSync: true }); toast(st.loginEnabled ? 'Login ativado' : 'Login desativado');
+  };
+  $('#cfPw', el).onclick = changePasswordForm;
+  $('#cfRelock', el).onclick = () => { if (!st.pinHash) return toast('Defina uma senha primeiro'); st.loginEnabled = true; saveDB({ noSync: true }); showLock(); };
+  $('#cfBio', el).onchange = async e => {
+    if (e.target.checked) { if (!st.loginEnabled) { e.target.checked = false; return toast('Ative a senha primeiro'); } e.target.checked = await bioEnable(); }
+    else { st.bioCredId = ''; saveDB({ noSync: true }); toast('Biometria desativada'); }
   };
   $('#cfExp', el).onclick = () => download('itura-backup-' + todayISO() + '.json', JSON.stringify(DB, null, 1), 'application/json');
   $('#cfImp', el).onclick = () => $('#fileBackup').click();
@@ -1588,6 +1664,7 @@ function txForm(tx, prefill = {}, opts = {}) {
       <label class="f"><span>Data</span><input id="fDate" type="date" value="${t.date}"></label>
       <label class="f"><span>Categoria</span><select id="fCat">${catOptions(t.type, t.category)}</select></label>
     </div>
+    <div class="f"><span id="lblWho">${t.type === 'income' ? 'De quem é a renda' : 'Quem fez o gasto'}</span><div class="chips" id="fWho" style="flex-wrap:wrap">${peopleChips(t.person || defaultPerson())}<button class="chip" id="fWhoAdd">+ pessoa</button></div></div>
     <label class="f"><span>Subcategoria / serviço (opcional)</span><input id="fSub" list="subList" value="${esc(t.sub || '')}" placeholder="Ex.: Netflix, ChatGPT, Escola X"><datalist id="subList">${[...new Set(DB.tx.map(x => x.sub).filter(Boolean))].sort().map(s => `<option value="${esc(s)}">`).join('')}</datalist></label>
     <div class="grid2"><label class="f"><span>Conta ou cartão</span><select id="fWhere">${whereOptions(where)}</select></label>
     <label class="f"><span>Natureza</span><select id="fNat"><option value="">Pela categoria</option><option value="fixa" ${t.nature === 'fixa' ? 'selected' : ''}>Fixa</option><option value="variavel" ${t.nature === 'variavel' ? 'selected' : ''}>Variável</option></select></label></div>
@@ -1600,7 +1677,10 @@ function txForm(tx, prefill = {}, opts = {}) {
     ${!isNew ? `<button class="btn danger block mt" id="fDel">Excluir</button>` : ''}`, b => {
     let type = t.type; const suggested = t.category;
     const sync = () => { const w = parseWhere($('#fWhere').value); $('#rowPaid').hidden = !!w.cardId; $('#lblPaid').textContent = type === 'income' ? 'Recebido' : 'Pago'; const n = $('#fN'); if (n) n.closest('.f').hidden = $('#fRep').value === 'no'; };
-    $$('[data-t]', b).forEach(x => x.onclick = () => { type = x.dataset.t; $$('[data-t]', b).forEach(y => y.classList.toggle('on', y === x)); $('#fCat').innerHTML = catOptions(type, categorize($('#fDesc').value, type)); sync(); });
+    let who = t.person || defaultPerson();
+    const bindWho = () => { $$('#fWho [data-pp]', b).forEach(c => c.onclick = () => { who = c.dataset.pp; $$('#fWho [data-pp]', b).forEach(y => y.classList.toggle('on', y === c)); }); };
+    bindWho(); $('#fWhoAdd', b).onclick = () => { const p = addPersonPrompt(); if (p) { who = p.id; $('#fWho', b).innerHTML = peopleChips(who) + '<button class="chip" id="fWhoAdd">+ pessoa</button>'; bindWho(); $('#fWhoAdd', b).onclick = () => toast('Gerencie pessoas em Configurações'); } };
+    $$('[data-t]', b).forEach(x => x.onclick = () => { type = x.dataset.t; $('#lblWho').textContent = type === 'income' ? 'De quem é a renda' : 'Quem fez o gasto'; $$('[data-t]', b).forEach(y => y.classList.toggle('on', y === x)); $('#fCat').innerHTML = catOptions(type, categorize($('#fDesc').value, type)); sync(); });
     const natHint = () => { $('#natHint').textContent = $('#fNat').value ? '' : 'Categoria ' + $('#fCat').value + ' é ' + (natureOfCat($('#fCat').value) === 'fixa' ? 'fixa' : 'variável') + '.'; };
     $('#fCat').addEventListener('change', natHint); $('#fNat').onchange = natHint; natHint();
     $('#fWhere').onchange = sync; const rep = $('#fRep'); if (rep) rep.onchange = () => { sync(); if (rep.value === 'month' && !$('#fNat').value) { $('#fNat').value = 'fixa'; natHint(); } }; sync();
@@ -1610,7 +1690,8 @@ function txForm(tx, prefill = {}, opts = {}) {
     $('#fSave').onclick = () => {
       const amount = Math.abs(parseBRNumber($('#fAmt').value)); if (!amount) return toast('Informe o valor');
       const w = parseWhere($('#fWhere').value);
-      const data = { type, amount, desc: $('#fDesc').value.trim() || (type === 'income' ? 'Receita' : 'Despesa'), date: $('#fDate').value || todayISO(), category: $('#fCat').value, ...w, status: w.cardId ? 'paid' : ($('#fPaid').checked ? 'paid' : 'pending'), nature: $('#fNat').value, sub: $('#fSub').value.trim() };
+      const data = { type, amount, desc: $('#fDesc').value.trim() || (type === 'income' ? 'Receita' : 'Despesa'), date: $('#fDate').value || todayISO(), category: $('#fCat').value, ...w, status: w.cardId ? 'paid' : ($('#fPaid').checked ? 'paid' : 'pending'), nature: $('#fNat').value, sub: $('#fSub').value.trim(), person: who };
+      DB.settings.lastPerson = who;
       if (data.category !== suggested || opts.transcript) learnRule(data.desc, data.category);
       if (isNew) {
         const mode = rep ? rep.value : 'no', n = Math.max(2, Math.min(120, +($('#fN') || {}).value || 1)), gid = uid();
@@ -1629,6 +1710,13 @@ function txForm(tx, prefill = {}, opts = {}) {
       saveDB(); closeSheet(); render(); toast('Excluído');
     };
   });
+}
+
+function peopleChips(sel) { return DB.people.map(p => `<button class="chip ${p.id === sel ? 'on' : ''}" data-pp="${p.id}"><i class="dot" style="background:${p.color}"></i>${esc(p.name)}</button>`).join(''); }
+function addPersonPrompt() {
+  const n = (prompt('Nome da pessoa (ex.: cônjuge, filho, empresa):') || '').trim(); if (!n) return null;
+  if (DB.people.some(p => p.name.toLowerCase() === n.toLowerCase())) { toast('Essa pessoa já existe'); return null; }
+  const p = { id: 'p-' + uid(), name: n, color: PEOPLE_COLORS[DB.people.length % PEOPLE_COLORS.length] }; DB.people.push(p); saveDB(); return p;
 }
 
 /* ---------- Dívida ---------- */
@@ -1797,7 +1885,7 @@ function normalizeAIItems(list) {
       const cat = i.category && catByName(i.category) && catByName(i.category).type === type ? i.category : categorize(i.desc || '', type);
       const card = i.cardId && cardById(i.cardId) ? i.cardId : '';
       const acc = i.accountId && accById(i.accountId) ? i.accountId : '';
-      return { kind, type, amount: Math.abs(+i.amount || parseBRNumber(i.amount) || 0), date: parseDateAny(i.date) || todayISO(), desc: (i.desc || '').slice(0, 80) || 'Lançamento', category: cat, sub: (i.sub || '').slice(0, 40), cardId: card, accountId: card ? '' : (acc || (accounts()[0] || {}).id), status: card ? 'paid' : (i.status === 'pending' ? 'pending' : 'paid'), installments: +i.installments || 1, installment: i.installment || '' };
+      return { kind, type, amount: Math.abs(+i.amount || parseBRNumber(i.amount) || 0), date: parseDateAny(i.date) || todayISO(), desc: (i.desc || '').slice(0, 80) || 'Lançamento', category: cat, sub: (i.sub || '').slice(0, 40), person: i.person && personById(i.person) ? i.person : personFromText((i.desc || '') + ' ' + (i.personName || '')), cardId: card, accountId: card ? '' : (acc || (accounts()[0] || {}).id), status: card ? 'paid' : (i.status === 'pending' ? 'pending' : 'paid'), installments: +i.installments || 1, installment: i.installment || '' };
     }
     if (kind === 'debt') return { kind, name: i.name || 'Dívida', creditor: i.creditor || '', balance: +i.balance || 0, rate: +i.rate || 0, payment: +i.payment || 0, remaining: +i.remaining || 0, dueDay: +i.dueDay || 0 };
     if (kind === 'goal') return { kind, name: i.name || 'Objetivo', target: +i.target || 0, saved: +i.saved || 0, deadline: parseDateAny(i.deadline) || '' };
@@ -1903,7 +1991,7 @@ function reviewItems(items, opts = {}) {
         if (r.kind === 'tx') {
           if (r._catChanged) learnRule(r.desc, r.category);
           const n = r.installments > 1 && !r.installment ? r.installments : 1, gid = n > 1 ? uid() : '';
-          for (let k = 0; k < n; k++) created.push(addTx({ type: r.type, amount: n > 1 ? round2(r.amount / n) : r.amount, date: addMonths(r.date, k), desc: r.desc, category: r.category, sub: r.sub || '', accountId: r.cardId ? '' : (r.accountId || (accounts()[0] || {}).id), cardId: r.cardId || '', status: r.cardId ? 'paid' : (k > 0 ? 'pending' : r.status || 'paid'), installment: n > 1 ? `${k + 1}/${n}` : (r.installment || ''), groupId: gid, fitid: r.fitid || '', source: opts.source || 'import' }));
+          for (let k = 0; k < n; k++) created.push(addTx({ type: r.type, amount: n > 1 ? round2(r.amount / n) : r.amount, date: addMonths(r.date, k), desc: r.desc, category: r.category, sub: r.sub || '', person: r.person || '', accountId: r.cardId ? '' : (r.accountId || (accounts()[0] || {}).id), cardId: r.cardId || '', status: r.cardId ? 'paid' : (k > 0 ? 'pending' : r.status || 'paid'), installment: n > 1 ? `${k + 1}/${n}` : (r.installment || ''), groupId: gid, fitid: r.fitid || '', source: opts.source || 'import' }));
         } else if (r.kind === 'debt') DB.debts.push({ id: uid(), wallet: W(), original: r.balance, createdAt: todayISO(), name: r.name, creditor: r.creditor, balance: r.balance, rate: r.rate, payment: r.payment, remaining: r.remaining, dueDay: r.dueDay, notes: '' });
         else if (r.kind === 'goal') DB.goals.push({ id: uid(), wallet: W(), name: r.name, target: r.target, saved: r.saved || 0, deadline: r.deadline, priority: goals().length + 1 });
       }
@@ -1927,7 +2015,7 @@ const VAR_RX = /(comiss|bonus|bônus|plr|ppr|premio|prêmio|variavel|variável|h
 function compLabel(c) { return MONTHS_S[+c.slice(5, 7) - 1] + '/' + c.slice(2, 4); }
 
 function incomeAnalysis(year) {
-  const list = payslips().filter(p => p.comp.startsWith(year)).sort((a, b) => a.comp.localeCompare(b.comp) || a.type.localeCompare(b.type));
+  const list = payslips().filter(p => p.comp.startsWith(year) && (!STATE.rdPerson || p.person === STATE.rdPerson)).sort((a, b) => a.comp.localeCompare(b.comp) || a.type.localeCompare(b.type));
   const months = Array.from({ length: 12 }, (_, i) => ({ comp: `${year}-${String(i + 1).padStart(2, '0')}`, gross: 0, net: 0, inss: 0, irrf: 0, other: 0, types: [] }));
   list.forEach(p => { const m = months[+p.comp.slice(5, 7) - 1]; m.gross += +p.gross || 0; m.net += +p.net || 0; m.inss += +p.inss || 0; m.irrf += +p.irrf || 0; m.other += Math.max(0, (+p.deductionsTotal || 0) - (+p.inss || 0) - (+p.irrf || 0)); m.types.push(p.type); });
   const T = { gross: sum(list, p => p.gross), net: sum(list, p => p.net), inss: sum(list, p => p.inss), irrf: sum(list, p => p.irrf) };
@@ -1963,6 +2051,7 @@ function renderRenda(el) {
   el.innerHTML = `<div class="card">
     <div class="row between"><h4 style="margin:0">Renda e contracheques</h4>
       <div class="row gap"><button class="icon-btn dark" id="yPrev">‹</button><b>${year}</b><button class="icon-btn dark" id="yNext">›</button></div></div>
+    ${DB.people.length > 1 ? `<div class="chips mt"><button class="chip ${!STATE.rdPerson ? 'on' : ''}" data-rp="">Todos</button>${DB.people.map(p => `<button class="chip ${STATE.rdPerson === p.id ? 'on' : ''}" data-rp="${p.id}"><i class="dot" style="background:${p.color}"></i>${esc(p.name)}</button>`).join('')}</div>` : ''}
     <div class="actions mt">
       <button id="psUp"><span>📄</span>Subir contracheques</button><button id="psCam"><span>📷</span>Fotografar</button><button id="psMan"><span>✍️</span>Lançar manual</button>
     </div>
@@ -1984,8 +2073,9 @@ function renderRenda(el) {
     <tr><td class="b">Total</td><td class="r b">${fmt(a.T.gross)}</td><td class="r b neg">${fmt(a.T.ded)}</td><td class="r b">${fmt(a.T.net)}</td></tr></table></div>
   <div class="card"><h4>Proventos (o que você recebe)</h4>${breakdown(a.earnings, a.T.gross, 'var(--teal)')}</div>
   <div class="card"><h4>Descontos (o que sai do bruto)</h4>${breakdown(a.deductions, a.T.gross, 'var(--red)')}</div>
-  <div class="card"><h4>Contracheques de ${year}</h4><ul class="list">${a.list.slice().reverse().map(p => `<li class="item" data-ps="${p.id}"><div class="ic">💼</div><div class="tx"><b>${compLabel(p.comp)} · ${PS_TYPES[p.type] || p.type}</b><small>${esc(p.employer || '')}${p.fileUrl ? ' · 📎' : ''}</small></div><div class="val">${fmt(p.net)}<small class="muted">bruto ${fmt(p.gross)}</small></div></li>`).join('')}</ul></div>`
+  <div class="card"><h4>Contracheques de ${year}</h4><ul class="list">${a.list.slice().reverse().map(p => `<li class="item" data-ps="${p.id}"><div class="ic">💼</div><div class="tx"><b>${compLabel(p.comp)} · ${PS_TYPES[p.type] || p.type}</b><small>${p.person && DB.people.length > 1 ? esc(personName(p.person)) + ' · ' : ''}${esc(p.employer || '')}${p.fileUrl ? ' · 📎' : ''}</small></div><div class="val">${fmt(p.net)}<small class="muted">bruto ${fmt(p.gross)}</small></div></li>`).join('')}</ul></div>`
   : `<div class="card"><div class="empty"><span class="e">💼</span>Nenhum contracheque em ${year}.<br>Suba os PDFs ou fotos para ver a análise da sua renda.</div></div>`}`;
+  $$('[data-rp]', el).forEach(b => b.onclick = () => { STATE.rdPerson = b.dataset.rp; render(); });
   $('#yPrev', el).onclick = () => { STATE.ym = (+year - 1) + STATE.ym.slice(4); render(); };
   $('#yNext', el).onclick = () => { STATE.ym = (+year + 1) + STATE.ym.slice(4); render(); };
   $('#psUp', el).onclick = () => { STATE.importHint = 'contracheque'; const f = $('#fileAny'); f.accept = '.pdf,image/*'; f.click(); };
@@ -2056,22 +2146,24 @@ function payslipReview(list) {
       <div class="sub" style="grid-template-columns:1fr 1fr"><input type="month" data-k="comp" data-i="${i}" value="${p.comp}"><select data-k="type" data-i="${i}">${Object.entries(PS_TYPES).map(([k, v]) => `<option value="${k}" ${p.type === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="sub" style="grid-template-columns:1fr 1fr 1fr 1fr"><label class="small muted">Bruto<input data-k="gross" data-i="${i}" inputmode="decimal" value="${fmtNum(p.gross)}"></label><label class="small muted">INSS<input data-k="inss" data-i="${i}" inputmode="decimal" value="${fmtNum(p.inss)}"></label><label class="small muted">IRRF<input data-k="irrf" data-i="${i}" inputmode="decimal" value="${fmtNum(p.irrf)}"></label><label class="small muted">Líquido<input data-k="net" data-i="${i}" inputmode="decimal" value="${fmtNum(p.net)}"></label></div>
       <div class="small muted mt">${p.earnings.length} provento(s) · ${p.deductions.length} desconto(s)${p.payDate ? ' · pago em ' + fmtDate(p.payDate) : ''}</div></div>`).join('')}
+    <div class="f"><span>De quem são estes contracheques</span><div class="chips" id="psWho" style="flex-wrap:wrap">${peopleChips(defaultPerson())}</div></div>
     <div class="toggle"><span>Lançar o líquido como receita no extrato</span><label class="switch"><input type="checkbox" id="psTx" checked><i></i></label></div>
     <label class="f"><span>Conta onde o salário cai</span><select id="psAcc">${accOpts}</select></label>
     <p class="small muted">Se já existir uma receita de mesmo valor no mês, ela é vinculada em vez de duplicada.</p>
     <button class="btn primary block" id="psSave">Salvar contracheques</button>`, b => {
     $$('[data-on]', b).forEach(c => c.onchange = () => { list[c.dataset.on]._on = c.checked; c.closest('.rv').classList.toggle('off', !c.checked); });
     $$('[data-k]', b).forEach(inp => inp.onchange = () => { const p = list[inp.dataset.i], k = inp.dataset.k; p[k] = ['comp', 'type'].includes(k) ? inp.value : Math.abs(parseBRNumber(inp.value)) || 0; if (k === 'gross' || k === 'net') p.deductionsTotal = round2(p.gross - p.net); });
+    let who = defaultPerson(); $$('#psWho [data-pp]', b).forEach(c => c.onclick = () => { who = c.dataset.pp; $$('#psWho [data-pp]', b).forEach(y => y.classList.toggle('on', y === c)); });
     $('#psSave', b).onclick = async () => {
       const sel = list.filter(p => p._on); if (!sel.length) return toast('Nada selecionado');
       const mkTx = $('#psTx').checked, acc = $('#psAcc').value; let linked = 0, created = 0; const saved = [];
       for (const p of sel) {
-        const ps = { id: uid(), wallet: W(), source: 'ia', createdAt: todayISO(), ...p }; delete ps._on; delete ps._dup; delete ps._file;
+        const ps = { id: uid(), wallet: W(), source: 'ia', createdAt: todayISO(), ...p, person: who }; delete ps._on; delete ps._dup; delete ps._file;
         if (mkTx && ps.net > 0) {
           const date = ps.payDate || monthEnd(ps.comp);
           const ex = txs().find(t => t.type === 'income' && Math.abs(t.amount - ps.net) < 1.01 && Math.abs(parseISO(t.date) - parseISO(date)) <= 10 * 864e5);
           if (ex) { ps.txId = ex.id; linked++; }
-          else { const t = addTx({ type: 'income', amount: ps.net, date, desc: `${PS_TYPES[ps.type]}${ps.employer ? ' · ' + ps.employer : ''} (${compLabel(ps.comp)})`, category: 'Salário', accountId: acc, status: date <= todayISO() ? 'paid' : 'pending', source: 'contracheque' }); ps.txId = t.id; created++; }
+          else { const t = addTx({ type: 'income', amount: ps.net, date, desc: `${PS_TYPES[ps.type]}${ps.employer ? ' · ' + ps.employer : ''} (${compLabel(ps.comp)})`, category: 'Salário', person: who, accountId: acc, status: date <= todayISO() ? 'paid' : 'pending', source: 'contracheque' }); ps.txId = t.id; created++; }
         }
         DB.payslips.push(ps); saved.push([ps, p._file]);
       }
@@ -2274,6 +2366,88 @@ function categoryForm(c) {
 
 </script>
 <script>
+/* Iturá · Painel: resumo visual das finanças */
+function renderPainel(el) {
+  const n = STATE.painelN || 12, ym = STATE.ym, today = todayISO();
+  const months = Array.from({ length: n }, (_, i) => ymAdd(ym, i - n + 1));
+  const s = monthSummary(ym), h = healthScore(ym), ds = debtSummary(), fv = fixedVariable(ym);
+  const series = months.map(m => { const x = monthSummary(m); return { m, label: MONTHS_S[+m.slice(5) - 1] + (n > 12 ? '/' + m.slice(2, 4) : ''), inc: x.income, exp: x.expense, res: x.result, end: m.slice(0, 7) <= today.slice(0, 7) ? (m === today.slice(0, 7) ? x.atual : balanceUntil(monthEnd(m), false)) : x.previsto, rate: x.income ? (x.income - x.expense) / x.income : null }; });
+  const saved = sum(goals(), g => +g.saved || 0), patrimonio = s.atual + saved - ds.total;
+  const tot = { inc: sum(series, x => x.inc), exp: sum(series, x => x.exp) };
+  const avgRate = tot.inc ? (tot.inc - tot.exp) / tot.inc : 0;
+  const best = [...series].filter(x => x.inc || x.exp).sort((a, b) => b.res - a.res)[0], worst = [...series].filter(x => x.inc || x.exp).sort((a, b) => a.res - b.res)[0];
+  const catsP = (() => { const g = {}; txs().filter(t => t.type === 'expense' && t.date >= monthStart(months[0]) && t.date <= monthEnd(ym)).forEach(t => g[t.category] = (g[t.category] || 0) + t.amount); return Object.entries(g).sort((a, b) => b[1] - a[1]); })();
+  const curveA = debtCurve(ds.list, 0, STATE.debtMethod), curveB = debtCurve(ds.list, STATE.debtExtra, STATE.debtMethod);
+  const gl = goals().sort((a, b) => (a.priority || 9) - (b.priority || 9));
+  const card = (title, body, extra = '') => `<div class="card"><h4>${title}${extra}</h4>${body}</div>`;
+  el.innerHTML = `
+  <div class="card"><div class="row between"><h4 style="margin:0">Painel financeiro</h4><div class="seg" style="margin:0;width:150px">${[6, 12, 24].map(k => `<button data-n="${k}" class="${n === k ? 'on' : ''}">${k}m</button>`).join('')}</div></div>
+    <div class="kpis mt"><div class="kpi"><small>Patrimônio líquido</small><b class="${patrimonio < 0 ? 'neg' : ''}">${fmt(patrimonio)}</b><small>saldo + reservas − dívidas</small></div>
+      <div class="kpi"><small>Taxa de poupança (${n}m)</small><b class="${avgRate < 0 ? 'neg' : avgRate >= .2 ? 'pos' : ''}">${Math.round(avgRate * 100)}%</b><small>meta: 20%</small></div>
+      <div class="kpi"><small>Saúde financeira</small><b style="color:${h.color}">${h.score}/100</b><small>${h.label}</small></div></div>
+    <div class="kpis mt"><div class="kpi"><small>Receitas (${n}m)</small><b class="pos">${fmt(tot.inc)}</b></div><div class="kpi"><small>Despesas (${n}m)</small><b class="neg">${fmt(tot.exp)}</b></div><div class="kpi"><small>Resultado (${n}m)</small><b class="${tot.inc - tot.exp < 0 ? 'neg' : 'pos'}">${fmt(tot.inc - tot.exp)}</b></div></div>
+  </div>
+  ${card('Receitas × despesas', `<div class="legend"><span><i class="b"></i>Receitas</span><span><i class="b" style="background:#D64545"></i>Despesas</span><span><i style="background:#D4A23A"></i>Resultado</span></div><div class="chart-box"><canvas id="pc1"></canvas></div>
+    ${best ? `<p class="small muted mt">Melhor mês: <b>${best.label}</b> (${fmt(best.res)}) · Pior mês: <b>${worst.label}</b> (${fmt(worst.res)})</p>` : ''}`)}
+  ${card('Evolução do saldo (fim de cada mês)', `<div class="chart-box" style="height:200px"><canvas id="pc2"></canvas></div>`)}
+  ${card('Taxa de poupança por mês', `<div class="chart-box" style="height:180px"><canvas id="pc3"></canvas></div><p class="small muted">Linha dourada: meta de 20% da renda.</p>`)}
+  <div class="card"><h4>Onde o dinheiro vai (${n}m) <a data-go="tipos">Detalhar ›</a></h4>${catsP.length ? `<div class="chart-box" style="height:${Math.max(160, Math.min(8, catsP.length) * 34)}px"><canvas id="pc4"></canvas></div>` : '<p class="muted small">Sem despesas no período.</p>'}</div>
+  ${DB.people.length > 1 ? (() => { const l = txs().filter(t => t.date >= monthStart(months[0]) && t.date <= monthEnd(ym)); const rows = DB.people.map(p => ({ p, inc: sum(l.filter(t => t.person === p.id && t.type === 'income'), t => t.amount), exp: sum(l.filter(t => t.person === p.id && t.type === 'expense'), t => t.amount) })).concat([{ p: { name: 'Não informado', color: '#B8C4D2' }, inc: sum(l.filter(t => !personById(t.person) && t.type === 'income'), t => t.amount), exp: sum(l.filter(t => !personById(t.person) && t.type === 'expense'), t => t.amount) }]).filter(r => r.inc || r.exp);
+    const ti = sum(rows, r => r.inc), te = sum(rows, r => r.exp);
+    return `<div class="card"><h4>Por pessoa (${n}m)</h4><div class="legend"><span><i class="b" style="background:#1E9E5A"></i>Receitas</span><span><i class="b" style="background:#D64545"></i>Despesas</span></div><div class="chart-box" style="height:${Math.max(140, rows.length * 56)}px"><canvas id="pc6"></canvas></div>
+    <table class="sim mt"><tr><th>Pessoa</th><th class="r">Renda</th><th class="r">% renda</th><th class="r">Gastos</th><th class="r">% gastos</th></tr>${rows.map(r => `<tr><td><i class="dot" style="background:${r.p.color}"></i>${esc(r.p.name)}</td><td class="r pos">${fmt(r.inc)}</td><td class="r muted">${ti ? Math.round(r.inc / ti * 100) : 0}%</td><td class="r neg">${fmt(r.exp)}</td><td class="r muted">${te ? Math.round(r.exp / te * 100) : 0}%</td></tr>`).join('')}</table></div>`; })() : ''}
+  <div class="card"><h4>Mês atual: fixas × variáveis <a data-go="fixas">Ver ›</a></h4>
+    ${fv.income ? `<div style="display:flex;height:22px;border-radius:8px;overflow:hidden;background:#EEF1F6">${[[fv.fixed, '#12313D'], [fv.variable, '#D4A23A'], [fv.saved, '#1F9E8C'], [Math.max(0, fv.income - fv.fixed - fv.variable - fv.saved), '#B8E3DA']].map(([v, c]) => `<i style="width:${Math.max(0, Math.min(100, v / fv.income * 100))}%;background:${c}"></i>`).join('')}</div>
+    <div class="row between small mt wrap gap"><span><i class="dot" style="background:#12313D"></i>Fixas ${Math.round(fv.fixed / fv.income * 100)}%</span><span><i class="dot" style="background:#D4A23A"></i>Variáveis ${Math.round(fv.variable / fv.income * 100)}%</span><span><i class="dot" style="background:#1F9E8C"></i>Poupança ${Math.round(fv.saved / fv.income * 100)}%</span><span><i class="dot" style="background:#B8E3DA"></i>Sobra</span></div>` : '<p class="muted small">Sem receitas lançadas neste mês.</p>'}</div>
+  <div class="card"><h4>Dívidas: caminho até zero <a data-go="dividas">Simular ›</a></h4>
+    ${ds.list.length ? `<div class="kpis mb"><div class="kpi"><small>Total devido</small><b class="neg">${fmt(ds.total)}</b></div><div class="kpi"><small>Só parcelas</small><b>${curveA[curveA.length - 1] > 0.01 ? '60+ meses' : (curveA.length - 1) + ' meses'}</b></div><div class="kpi"><small>Com +${fmt(STATE.debtExtra)}/mês</small><b class="pos">${curveB[curveB.length - 1] > 0.01 ? '60+ meses' : (curveB.length - 1) + ' meses'}</b></div></div>
+      <div class="legend"><span><i style="background:#D64545"></i>Só parcelas</span><span><i style="background:#1F9E8C"></i>Com valor extra</span></div><div class="chart-box" style="height:200px"><canvas id="pc5"></canvas></div>` : '<p class="muted small">Nenhuma dívida cadastrada. 🎉</p>'}</div>
+  <div class="card"><h4>Objetivos <a data-go="objetivos">Ver ›</a></h4>
+    ${gl.length ? gl.map(g => { const p = g.target ? Math.min(1, g.saved / g.target) : 0; return `<div class="mb"><div class="row between small"><span>★ ${esc(g.name)}</span><span><b>${Math.round(p * 100)}%</b> <span class="muted">${fmt(g.saved)} / ${fmt(g.target)}</span></span></div><div class="bar"><i style="width:${p * 100}%;background:var(--gold)"></i></div></div>`; }).join('') : '<p class="muted small">Nenhum objetivo cadastrado.</p>'}</div>
+  <div class="card" data-go="ia" style="cursor:pointer"><h4>Indicadores de saúde <a>Assistente ›</a></h4>
+    <table class="sim"><tr><th>Indicador</th><th class="r">Atual</th><th class="r">Referência</th></tr>
+      <tr><td>Poupança do mês</td><td class="r b ${h.rate < 0.2 ? 'neg' : 'pos'}">${Math.round(h.rate * 100)}%</td><td class="r muted">≥ 20%</td></tr>
+      <tr><td>Parcelas de dívidas / renda</td><td class="r b ${h.dti > 0.3 ? 'neg' : 'pos'}">${Math.round(h.dti * 100)}%</td><td class="r muted">≤ 30%</td></tr>
+      <tr><td>Reserva de emergência</td><td class="r b ${h.months < 6 ? 'neg' : 'pos'}">${h.months.toFixed(1)} meses</td><td class="r muted">≥ 6 meses</td></tr>
+      <tr><td>Contas vencidas</td><td class="r b ${h.overdue ? 'neg' : 'pos'}">${h.overdue}</td><td class="r muted">0</td></tr>
+      <tr><td>Fixas / renda</td><td class="r b ${fv.income && fv.fixed / fv.income > 0.5 ? 'neg' : 'pos'}">${fv.income ? Math.round(fv.fixed / fv.income * 100) : 0}%</td><td class="r muted">≤ 50%</td></tr></table></div>`;
+  $$('[data-n]', el).forEach(b => b.onclick = () => { STATE.painelN = +b.dataset.n; render(); });
+  const draw = () => {
+    if (typeof Chart === 'undefined') return setTimeout(draw, 300);
+    const tick = { color: '#6B7A90', font: { size: 11 } }, grid = { color: '#EEF1F6' }, labels = series.map(x => x.label);
+    const base = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.parsed.y ?? c.parsed.x) } } } };
+    const mk = (id, cfg) => { const c = $('#' + id, el); if (c) CHARTS.push(new Chart(c, cfg)); };
+    mk('pc1', { data: { labels, datasets: [
+      { type: 'bar', label: 'Receitas', data: series.map(x => round2(x.inc)), backgroundColor: '#1E9E5A', borderRadius: 3 },
+      { type: 'bar', label: 'Despesas', data: series.map(x => round2(x.exp)), backgroundColor: '#D64545', borderRadius: 3 },
+      { type: 'line', label: 'Resultado', data: series.map(x => round2(x.res)), borderColor: '#D4A23A', backgroundColor: '#D4A23A', tension: .3, pointRadius: 2 }] },
+      options: { ...base, scales: { x: { grid: { display: false }, ticks: tick }, y: { grid, ticks: { ...tick, callback: v => fmtK(v) } } } } });
+    const ci = series.findIndex(x => x.m === today.slice(0, 7));
+    mk('pc2', { type: 'line', data: { labels, datasets: [{ label: 'Saldo', data: series.map(x => round2(x.end)), borderColor: '#1F9E8C', backgroundColor: 'rgba(31,158,140,.12)', fill: true, tension: .3, pointRadius: 3,
+      segment: { borderDash: c => ci >= 0 && c.p1DataIndex > ci ? [5, 4] : undefined } }] },
+      options: { ...base, scales: { x: { grid: { display: false }, ticks: tick }, y: { grid, ticks: { ...tick, callback: v => fmtK(v) } } } } });
+    mk('pc3', { data: { labels, datasets: [
+      { type: 'bar', label: 'Poupança', data: series.map(x => x.rate == null ? null : Math.round(x.rate * 100)), backgroundColor: series.map(x => x.rate == null ? '#ccc' : x.rate >= 0.2 ? '#1F9E8C' : x.rate >= 0 ? '#9fd3c9' : '#D64545'), borderRadius: 3 },
+      { type: 'line', label: 'Meta', data: labels.map(() => 20), borderColor: '#D4A23A', borderDash: [4, 4], pointRadius: 0, borderWidth: 1.5 }] },
+      options: { ...base, plugins: { ...base.plugins, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + c.parsed.y + '%' } } }, scales: { x: { grid: { display: false }, ticks: tick }, y: { grid, ticks: { ...tick, callback: v => v + '%' } } } } });
+    const top = catsP.slice(0, 8);
+    mk('pc4', { type: 'bar', data: { labels: top.map(([k]) => catIcon(k) + ' ' + k), datasets: [{ label: 'Total', data: top.map(([, v]) => round2(v)), backgroundColor: PAL, borderRadius: 4 }] },
+      options: { ...base, indexAxis: 'y', plugins: { ...base.plugins, tooltip: { callbacks: { label: c => ' ' + fmt(c.parsed.x) + ' · ' + fmt(c.parsed.x / n) + '/mês' } } }, scales: { x: { grid, ticks: { ...tick, callback: v => fmtK(v) } }, y: { grid: { display: false }, ticks: { ...tick, font: { size: 12 } } } } } });
+    if ($('#pc6', el)) { const l = txs().filter(t => t.date >= monthStart(months[0]) && t.date <= monthEnd(ym)); const ppl = DB.people.concat([{ id: '__none', name: 'Não informado' }]);
+      const rows = ppl.map(p => ({ name: p.name, inc: sum(l.filter(t => (p.id === '__none' ? !personById(t.person) : t.person === p.id) && t.type === 'income'), t => t.amount), exp: sum(l.filter(t => (p.id === '__none' ? !personById(t.person) : t.person === p.id) && t.type === 'expense'), t => t.amount) })).filter(r => r.inc || r.exp);
+      mk('pc6', { type: 'bar', data: { labels: rows.map(r => r.name), datasets: [{ label: 'Receitas', data: rows.map(r => round2(r.inc)), backgroundColor: '#1E9E5A', borderRadius: 4 }, { label: 'Despesas', data: rows.map(r => round2(r.exp)), backgroundColor: '#D64545', borderRadius: 4 }] },
+        options: { ...base, indexAxis: 'y', plugins: { ...base.plugins, tooltip: { callbacks: { label: c => ' ' + c.dataset.label + ': ' + fmt(c.parsed.x) } } }, scales: { x: { grid, ticks: { ...tick, callback: v => fmtK(v) } }, y: { grid: { display: false }, ticks: tick } } } }); }
+    const L = Math.max(curveA.length, curveB.length), dl = Array.from({ length: L }, (_, i) => { const d = addMonths(today, i); return MONTHS_S[+d.slice(5, 7) - 1] + '/' + d.slice(2, 4); });
+    mk('pc5', { type: 'line', data: { labels: dl, datasets: [
+      { label: 'Só parcelas', data: curveA, borderColor: '#D64545', pointRadius: 0, tension: .2, borderWidth: 2 },
+      { label: 'Com extra', data: curveB, borderColor: '#1F9E8C', backgroundColor: 'rgba(31,158,140,.10)', fill: true, pointRadius: 0, tension: .2, borderWidth: 2 }] },
+      options: { ...base, scales: { x: { grid: { display: false }, ticks: { ...tick, maxTicksLimit: 8 } }, y: { grid, ticks: { ...tick, callback: v => fmtK(v) } } } } });
+  };
+  draw();
+}
+
+</script>
+<script>
 /* Iturá · inicialização */
 function go(view, extra = {}) { Object.assign(STATE, extra); STATE.view = view; closeDrawer(); render(); window.scrollTo(0, 0); }
 function openDrawer() { renderProfileBox(); $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on'); refreshSyncLine(); }
@@ -2356,18 +2530,90 @@ function bindGlobal() {
   sh.addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 90) closeSheet(); y0 = null; }, { passive: true });
 
   window.addEventListener('online', () => { refreshSyncLine(); scheduleSync(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && DB.settings.pinHash && Date.now() - (window._hiddenAt || Date.now()) > 120000) showLock(); if (document.visibilityState === 'hidden') window._hiddenAt = Date.now(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && needLogin() && $('#lock').hidden && Date.now() - (window._hiddenAt || Date.now()) > 120000) showLock(); if (document.visibilityState === 'hidden') window._hiddenAt = Date.now(); });
 }
 
-/* ---------- PIN ---------- */
+/* ---------- Login ---------- */
+let lockTries = 0, lockUntil = 0;
+function needLogin() { return DB.settings.loginEnabled && DB.settings.pinHash; }
+
+/* ---------- Biometria (WebAuthn: Face ID, Touch ID, digital) ---------- */
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+const bioName = () => isIOS ? 'Face ID / Touch ID' : 'biometria';
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function bioAvailable() { try { return !!(window.PublicKeyCredential && window.isSecureContext && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { return false; } }
+async function bioEnable() {
+  if (!await bioAvailable()) { toast('Biometria indisponível neste aparelho/navegador (precisa do app aberto pelo link https).', 4500); return false; }
+  try {
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge: crypto.getRandomValues(new Uint8Array(32)), rp: { name: 'Iturá', id: location.hostname },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)), name: (DB.profile.name || 'usuario') + ' · Iturá', displayName: DB.profile.name || 'Iturá' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000, attestation: 'none' } });
+    DB.settings.bioCredId = b64u(cred.rawId); DB.settings.bioAsked = true; saveDB({ noSync: true }); toast(bioName() + ' ativado ✔'); return true;
+  } catch (e) { toast('Biometria não ativada' + (e.name === 'NotAllowedError' ? ' (cancelada)' : ': ' + e.message), 3500); return false; }
+}
+async function bioVerify() {
+  try {
+    await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname,
+      allowCredentials: [{ type: 'public-key', id: unb64u(DB.settings.bioCredId), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+    return true;
+  } catch (e) { return false; }
+}
 function showLock() {
-  const lock = $('#lock'); lock.hidden = false; let pin = '';
+  const lock = $('#lock'), len = +DB.settings.passLen || 6; let pin = '';
+  lock.hidden = false; document.body.style.overflow = 'hidden';
+  $('#lockUser').innerHTML = `${avatarHTML(84)}<span>Olá, <b>${esc((DB.profile.name || '').split(' ')[0] || 'bem-vindo')}</b></span>`;
+  $('#pinDots').innerHTML = '<i></i>'.repeat(len);
+  const msg = t => $('#lockMsg').textContent = t;
   const dots = () => $$('#pinDots i').forEach((d, i) => d.classList.toggle('f', i < pin.length));
-  $('#keypad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map(k => k === '' ? '<span></span>' : `<button data-k="${k}">${k}</button>`).join('');
-  dots();
-  $$('#keypad button').forEach(b => b.onclick = async () => {
-    const k = b.dataset.k; if (k === '⌫') pin = pin.slice(0, -1); else if (pin.length < 4) pin += k; dots();
-    if (pin.length === 4) { if (await sha256('itura:' + pin) === DB.settings.pinHash) { lock.hidden = true; } else { toast('PIN incorreto'); pin = ''; setTimeout(dots, 200); } }
+  $('#keypad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9, 'bio', 0, '⌫'].map(k => k === 'bio' ? '<span></span>' : `<button data-k="${k}" aria-label="${k === '⌫' ? 'Apagar' : k}">${k}</button>`).join('');
+  msg('Digite sua senha'); dots();
+  const unlock = () => { lockTries = 0; lock.classList.add('ok'); document.removeEventListener('keydown', kb); setTimeout(() => { lock.hidden = true; lock.classList.remove('ok'); document.body.style.overflow = ''; offerBio(); }, 250); };
+  const bb = $('#bioBtn');
+  if (DB.settings.bioCredId) {
+    bb.hidden = false; bb.innerHTML = (isIOS ? '🙂' : '👆') + ' Entrar com ' + bioName();
+    bb.onclick = async () => { msg('Confirme com ' + bioName() + '…'); if (await bioVerify()) unlock(); else msg('Biometria não confirmada. Tente de novo ou use a senha'); };
+    if (!isIOS) setTimeout(() => bb.click(), 500); // Android: abre a digital automaticamente
+  } else bb.hidden = true;
+  const press = async k => {
+    if (Date.now() < lockUntil) return msg(`Aguarde ${Math.ceil((lockUntil - Date.now()) / 1000)}s para tentar de novo`);
+    if (k === '⌫') pin = pin.slice(0, -1); else if (pin.length < len) pin += k; dots();
+    if (pin.length === len) {
+      if (await sha256('itura:' + pin) === DB.settings.pinHash) unlock();
+      else { lockTries++; $('#pinDots').classList.add('shake'); setTimeout(() => $('#pinDots').classList.remove('shake'), 400); pin = ''; setTimeout(dots, 250);
+        if (lockTries >= 5) { lockUntil = Date.now() + 30000; lockTries = 0; msg('Muitas tentativas. Aguarde 30s'); } else msg('Senha incorreta'); }
+    }
+  };
+  const kb = e => { if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); };
+  document.addEventListener('keydown', kb);
+  $$('#keypad button').forEach(b => b.onclick = () => press(b.dataset.k));
+}
+async function offerBio() {
+  if (DB.settings.bioCredId || DB.settings.bioAsked || $('#sheet').classList.contains('on') || !await bioAvailable()) return;
+  DB.settings.bioAsked = true; saveDB({ noSync: true });
+  openSheet('Entrar com ' + bioName() + '?', `<div class="center"><div style="font-size:54px">${isIOS ? '🙂' : '👆'}</div>
+    <p>Use ${bioName()} para abrir o Iturá sem digitar a senha. A senha continua valendo como alternativa.</p></div>
+    <button class="btn primary block" id="obYes">Ativar ${bioName()}</button><button class="btn ghost block mt" id="obNo">Agora não</button>`, () => {
+    $('#obYes').onclick = async () => { closeSheet(); await bioEnable(); render(); };
+    $('#obNo').onclick = () => { closeSheet(); toast('Você pode ativar depois em Configurações → Segurança'); };
+  });
+}
+
+function changePasswordForm() {
+  openSheet('Alterar senha', `
+    <label class="f"><span>Senha atual</span><input id="pwOld" type="password" inputmode="numeric" autocomplete="current-password"></label>
+    <label class="f"><span>Nova senha (4 a 8 números)</span><input id="pwNew" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <label class="f"><span>Repita a nova senha</span><input id="pwNew2" type="password" inputmode="numeric" autocomplete="new-password"></label>
+    <button class="btn primary block" id="pwSave">Salvar nova senha</button>`, () => {
+    $('#pwSave').onclick = async () => {
+      const o = $('#pwOld').value.trim(), n = $('#pwNew').value.trim(), n2 = $('#pwNew2').value.trim();
+      if (DB.settings.pinHash && await sha256('itura:' + o) !== DB.settings.pinHash) return toast('Senha atual incorreta');
+      if (!/^\d{4,8}$/.test(n)) return toast('A nova senha deve ter de 4 a 8 números');
+      if (n !== n2) return toast('As senhas não conferem');
+      DB.settings.pinHash = await sha256('itura:' + n); DB.settings.passLen = n.length; DB.settings.loginEnabled = true; saveDB({ noSync: true }); closeSheet(); render(); toast('Senha alterada ✔');
+    };
   });
 }
 
@@ -2425,7 +2671,7 @@ async function boot() {
   const isNew = loadDB();
   bindGlobal(); render(); refreshSyncLine(); renderProfileBox();
   setTimeout(() => { const sp = $('#splash'); sp.classList.add('off'); setTimeout(() => sp.remove(), 500); }, 900);
-  if (DB.settings.pinHash) showLock();
+  if (needLogin()) showLock();
   if (isNew) setTimeout(welcome, 1300);
   if (hasBackend() && navigator.onLine) { try { if (await syncPull(false)) { render(); toast('Dados atualizados da planilha'); } } catch (e) { console.warn('pull', e); } }
   const p = new URLSearchParams(location.search).get('acao'); // atalhos do app instalado
