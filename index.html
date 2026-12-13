@@ -146,7 +146,7 @@ input,select,textarea{font:inherit;color:var(--text)}
 .brand{display:flex;gap:10px;align-items:center}.brand img{width:42px;height:42px;border-radius:10px}
 .brand small{display:block;opacity:.75;font-size:12px}
 .sync-line{font-size:12px;margin-top:12px;opacity:.85}
-.drawer>button{display:block;width:100%;text-align:left;padding:13px 18px;font-size:15px}
+.drawer>button{display:block;width:100%;text-align:left;padding:10px 18px;font-size:15px}
 .drawer>button:active{background:var(--bg)}
 
 /* Sheet */
@@ -267,6 +267,14 @@ table.sim td.r,table.sim th.r{text-align:right}
 .dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
 .kpi small+b+small,.kpi b+small{margin-top:2px}
 
+/* Perfil e assinatura */
+.profile-box{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);width:100%;text-align:left;color:#fff}
+.profile-box .pb-txt b{display:block;font-size:15px}.profile-box .pb-txt small{opacity:.75;font-size:12px}
+.avatar{border-radius:50%;object-fit:cover;border:3px solid var(--gold);flex-shrink:0;display:inline-grid;place-items:center}
+.avatar.ph{background:rgba(212,162,58,.18);color:var(--gold);font-weight:700}
+.credit{padding:18px 18px 8px;font-size:12px;color:var(--muted);letter-spacing:.3px;border-top:1px solid var(--line);margin-top:8px}
+.credit b{color:var(--navy)}
+
 </style>
 <script>
 /*!
@@ -341,6 +349,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
     <div class="brand"><img src="data:image/webp;base64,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" alt=""><div><b>Iturá</b><small>Finanças com direção</small></div></div>
+    <button class="profile-box" id="profileBox"></button>
     <div class="sync-line" id="syncLine">Backup: não configurado</div>
   </div>
   <button data-view="home">⌂ Início</button>
@@ -352,10 +361,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   <button data-view="fixas">⚖ Fixas e variáveis</button>
   <button data-view="renda">💼 Renda e contracheques</button>
   <button data-view="objetivos">★ Objetivos e prioridades</button>
-  <button data-view="orcamentos">◔ Orçamentos</button>
+  <button data-view="orcamentos">📊 Orçamentos</button>
   <button data-view="ia">✦ Assistente IA</button>
   <button data-view="contas">▤ Contas e saldos</button>
   <button data-view="config">⚙ Configurações e backup</button>
+  <div class="credit">Created by <b>Marlon Costa</b></div>
 </aside>
 
 <div class="sheet-bg" id="sheetBg"></div>
@@ -390,6 +400,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 
 <input type="file" id="fileCamera" accept="image/*" capture="environment" hidden>
 <input type="file" id="fileAny" accept=".ofx,.qfx,.csv,.txt,.xlsx,.xls,.pdf,image/*" multiple hidden>
+<input type="file" id="filePhoto" accept="image/*" hidden>
 <input type="file" id="fileBackup" accept=".json,application/json" hidden>
 
 <script>
@@ -518,7 +529,7 @@ function defaultDB() {
     cards: [{ id: 'card-pf', wallet: 'PF', name: 'Cartão principal', limit: 10000, closeDay: 3, dueDay: 10 }],
     categories: DEFAULT_CATEGORIES.map(([name, icon, type]) => ({ id: 'c-' + norm(name).replace(/ /g, '-'), name, icon, type, nature: defaultNature(name) })),
     tx: [], debts: [], goals: [], budgets: [], rules: [], payslips: [],
-    profile: { priorities: ['Quitar dívidas caras', 'Reserva de emergência (6 meses)', 'Investir para o futuro'], notes: '' },
+    profile: { name: 'Marlon Costa', photo: '', priorities: ['Quitar dívidas caras', 'Reserva de emergência (6 meses)', 'Investir para o futuro'], notes: '' },
     chat: []
   };
 }
@@ -532,6 +543,8 @@ function loadDB() {
   const d = defaultDB(); // migração: garante campos novos
   for (const k of Object.keys(d)) if (DB[k] === undefined) DB[k] = d[k];
   for (const k of Object.keys(d.settings)) if (DB.settings[k] === undefined) DB.settings[k] = d.settings[k];
+  if (DB.profile.name === undefined) DB.profile.name = 'Marlon Costa';
+  if (DB.profile.photo === undefined) DB.profile.photo = '';
   migrateCategories();
   DB.categories.forEach(c => { if (!c.nature) c.nature = defaultNature(c.name); });
   return isNew;
@@ -1491,7 +1504,8 @@ function renderContas(el) {
 /* ================= CONFIGURAÇÕES ================= */
 function renderConfig(el) {
   const st = DB.settings;
-  el.innerHTML = `<div class="card"><h4>Backup e IA (Google Apps Script)</h4>
+  el.innerHTML = `<div class="card"><h4>Meu perfil</h4><button class="row gap" id="cfProfile" style="width:100%;text-align:left">${avatarHTML(56)}<span><b>${esc(DB.profile.name || 'Seu nome')}</b><br><small class="muted">Toque para trocar a foto ou o nome</small></span></button></div>
+  <div class="card"><h4>Backup e IA (Google Apps Script)</h4>
     <label class="f"><span>URL do Web App</span><input id="cfUrl" placeholder="https://script.google.com/macros/s/…/exec" value="${esc(st.backendUrl)}"></label>
     <label class="f"><span>Token de acesso</span><input id="cfTok" type="password" placeholder="o token gerado no configurar()" value="${esc(st.token)}"></label>
     <div class="row gap"><button class="btn primary" id="cfSave" style="flex:1">Salvar e testar</button></div>
@@ -1510,8 +1524,9 @@ function renderConfig(el) {
   </div>
   <div class="card"><h4>Dados</h4>
     <div class="row gap wrap"><button class="btn ghost sm" id="cfDemo">Carregar dados de exemplo</button><button class="btn danger sm" id="cfReset">Apagar todos os dados</button></div>
-    <p class="small muted">Iturá v1.0 · ${DB.tx.length} lançamentos · ${DB.rules.length} regras de categoria aprendidas</p>
-  </div>`;
+    <p class="small muted">Iturá v1.3 · ${DB.tx.length} lançamentos · ${DB.rules.length} regras de categoria aprendidas</p>
+  </div>
+  <div class="credit center" style="color:var(--muted)">Created by <b>Marlon Costa</b></div>`;
   $('#cfSave', el).onclick = async () => {
     st.backendUrl = $('#cfUrl').value.trim(); st.token = $('#cfTok').value.trim(); saveDB({ noSync: true });
     const out = $('#cfStatus'); out.textContent = 'Testando conexão…';
@@ -1520,6 +1535,7 @@ function renderConfig(el) {
     } catch (e) { out.innerHTML = `<span class="neg b">✕ ${esc(e.message)}</span>`; }
     refreshSyncLine();
   };
+  $('#cfProfile', el).onclick = profileForm;
   $('#cfCats', el).onclick = () => categoryManager();
   $('#cfAuto', el).onchange = e => { st.autoSync = e.target.checked; saveDB({ noSync: true }); };
   $('#cfAtt', el).onchange = e => { st.saveAttachments = e.target.checked; saveDB({ noSync: true }); };
@@ -2260,7 +2276,39 @@ function categoryForm(c) {
 <script>
 /* Iturá · inicialização */
 function go(view, extra = {}) { Object.assign(STATE, extra); STATE.view = view; closeDrawer(); render(); window.scrollTo(0, 0); }
-function openDrawer() { $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on'); refreshSyncLine(); }
+function openDrawer() { renderProfileBox(); $('#drawer').classList.add('on'); $('#drawerBg').classList.add('on'); refreshSyncLine(); }
+
+/* ---------- Perfil (foto e nome) ---------- */
+function avatarHTML(size = 64) {
+  const p = DB.profile, ini = (p.name || '?').split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  return p.photo ? `<img class="avatar" src="${p.photo}" alt="" style="width:${size}px;height:${size}px">`
+    : `<span class="avatar ph" style="width:${size}px;height:${size}px;font-size:${Math.round(size / 2.6)}px">${esc(ini) || '📷'}</span>`;
+}
+function renderProfileBox() {
+  const b = $('#profileBox'); if (!b) return;
+  b.innerHTML = `${avatarHTML(58)}<span class="pb-txt"><b>${esc(DB.profile.name || 'Seu nome')}</b><small>${DB.profile.photo ? 'Editar perfil' : '📷 Adicionar foto'}</small></span>`;
+}
+function profileForm() {
+  closeDrawer();
+  openSheet('Meu perfil', `
+    <div class="center"><div id="pfAv" style="display:inline-block">${avatarHTML(120)}</div></div>
+    <div class="row gap mt" style="justify-content:center"><button class="btn teal sm" id="pfCam">📷 Tirar foto</button><button class="btn ghost sm" id="pfGal">🖼️ Escolher da galeria</button>${DB.profile.photo ? '<button class="btn danger sm" id="pfDel">Remover</button>' : ''}</div>
+    <label class="f mt"><span>Nome</span><input id="pfName" value="${esc(DB.profile.name || '')}" placeholder="Seu nome"></label>
+    <button class="btn primary block" id="pfSave">Salvar</button>`, b => {
+    const pick = cam => { const f = $('#filePhoto'); if (cam) f.setAttribute('capture', 'user'); else f.removeAttribute('capture'); f.value = ''; f.click(); };
+    $('#pfCam', b).onclick = () => pick(true); $('#pfGal', b).onclick = () => pick(false);
+    const d = $('#pfDel', b); if (d) d.onclick = () => { DB.profile.photo = ''; saveDB(); renderProfileBox(); profileForm(); };
+    $('#pfSave', b).onclick = () => { DB.profile.name = $('#pfName').value.trim(); saveDB(); renderProfileBox(); closeSheet(); render(); toast('Perfil salvo ✔'); };
+  });
+}
+function squarePhoto(file, size = 320) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const s = Math.min(img.width, img.height), c = document.createElement('canvas'); c.width = c.height = size;
+      c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size); URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.85)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Imagem inválida')); }; img.src = url;
+  });
+}
 function closeDrawer() { $('#drawer').classList.remove('on'); $('#drawerBg').classList.remove('on'); }
 
 function bindGlobal() {
@@ -2281,6 +2329,9 @@ function bindGlobal() {
   $('#voiceOk').onclick = () => processVoiceText($('#voiceText').value);
   $('#fileCamera').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) onCameraFile(f); };
   $('#fileAny').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) onPickedFiles(f); };
+  $('#profileBox').onclick = profileForm;
+  $('#filePhoto').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { DB.profile.photo = await squarePhoto(f); saveDB(); renderProfileBox(); profileForm(); toast('Foto atualizada ✔'); } catch (err) { toast(err.message); } };
   $('#fileBackup').onchange = async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try { const d = JSON.parse(await f.text()); if (!d.tx || !d.settings) throw new Error('Arquivo não é um backup do Iturá'); if (confirm('Substituir os dados atuais por este backup?')) { replaceDB(d); saveDB(); render(); toast('Backup restaurado ✔'); } }
@@ -2372,7 +2423,7 @@ function loadDemo() {
 /* ---------- Start ---------- */
 async function boot() {
   const isNew = loadDB();
-  bindGlobal(); render(); refreshSyncLine();
+  bindGlobal(); render(); refreshSyncLine(); renderProfileBox();
   setTimeout(() => { const sp = $('#splash'); sp.classList.add('off'); setTimeout(() => sp.remove(), 500); }, 900);
   if (DB.settings.pinHash) showLock();
   if (isNew) setTimeout(welcome, 1300);
