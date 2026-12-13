@@ -1302,8 +1302,11 @@ async function startSession(res, password) {
   DB.settings.session = Object.assign({ token: res.session }, res.user);
   DB.settings.pinHash = await sha256('itura:' + password); DB.settings.passLen = password.length; DB.settings.loginEnabled = true;
   if (fresh) { saveSnap(null); DB.settings.rev = null; DB.settings.lastPerson = ''; }
+  const oldPhoto = DB.profile.photo || '';
   saveDB({ noSync: true });
   await syncNow({ silent: true });
+  const me = personById(DB.settings.session.personId);
+  if (oldPhoto && me && !me.photo) { me.photo = oldPhoto; DB.profile.photo = ''; saveDB(); } // leva a foto da versão antiga para o perfil compartilhado
 }
 function endSession(expired) {
   const keep = { backendUrl: DB.settings.backendUrl, wallet: DB.settings.wallet };
