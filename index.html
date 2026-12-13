@@ -1280,7 +1280,16 @@ async function syncNow(opts = {}) {
     let snap = loadSnap();
     if (!snap) { // primeira sincronização neste aparelho
       const r = await api('sync', { ops: null, rev: -1 });
-      if (!r.empty) { adoptServer(r.state, r.rev); render(); announceOnline(); return; }
+      if (!r.empty) {
+        // dados lançados neste aparelho antes do login (versão antiga): envia o que o servidor ainda não tem
+        const MERGE = ['tx', 'debts', 'goals', 'payslips', 'cards', 'budgets'], ops = { up: {}, del: {}, profile: null, n: 0 };
+        MERGE.forEach(c => { const have = new Set((r.state[c] || []).map(keyOf)); const add = (DB[c] || []).filter(x => x.source !== 'demo' && keyOf(x) && !have.has(keyOf(x)) && !(c === 'cards' && x.id === 'card-pf')); if (add.length) { ops.up[c] = add; ops.n += add.length; } });
+        const nTx = (ops.up.tx || []).length;
+        if (ops.n && confirm(`Este aparelho tem ${nTx} lançamento(s) e outros dados feitos antes do login.\n\nOK = enviar para o servidor e juntar com os dados compartilhados\nCancelar = descartar e usar só os dados do servidor`)) {
+          const r2 = await api('sync', { ops, rev: r.rev }); adoptServer(r2.state, r2.rev); toast(`✔ ${nTx} lançamento(s) deste aparelho enviados`, 3500);
+        } else adoptServer(r.state, r.rev);
+        render(); announceOnline(); return;
+      }
       snap = hashState({}); // servidor vazio: este aparelho envia os dados iniciais
       if (DB.tx.length && DB.tx.every(t => t.source === 'demo')) { DB = Object.assign(defaultDB(), { settings: DB.settings }); }
     }
